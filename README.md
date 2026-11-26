@@ -152,7 +152,7 @@ changed; run it through a script that also keeps the whole settings record (the 
 
 ## Connecting
 
-- **USB**: plug the adapter in and hold **Start + Right Bumper + D-pad Left** for 3 seconds to
+- **USB**: plug the adapter in and hold **Start + D-pad Left** for 3 seconds to
   enter D-Input/Debug mode, then click **Connect via USB**.
 - **Bluetooth** (Pico W / Pico 2 W): click **Connect via Bluetooth** and pick the adapter.
 
