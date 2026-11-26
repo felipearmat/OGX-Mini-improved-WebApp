@@ -32,7 +32,7 @@ test("saving another mode leaves D-Input/Debug; its combo brings the web app bac
     await expect(page.locator("#errorTxt")).not.toBeEmpty();
     await expect(page.locator("#settingsPanel")).toBeHidden();
 
-    adapter.holdCombo(6);  // Start + RB + D-pad Left
+    adapter.holdCombo(6);  // Start + D-pad Left
     await reconnectAfterRestart(page, adapter, 2);
     await expect(page.locator("#dropdown-deviceMode")).toHaveValue("6");
 });

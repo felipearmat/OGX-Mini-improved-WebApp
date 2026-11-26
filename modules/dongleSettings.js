@@ -104,7 +104,7 @@ export class DongleSettings {
         {
             key: "statusLedPico", offset: 18, since: 6, capability: Capabilities.STATUS_LED_PICO,
             label: "Pico LED", defaultValue: 1,
-            tip: "The Pico board's own LED (or its RGB LED, on boards that have one): the mode's blink code at boot, then blinking while searching for controllers. On a Pico W / Pico 2 W in the RP2040 + ESP32 adapter there is none (shown as not supported with firmware built for it): that pin goes to the radio chip, which that adapter leaves off.",
+            tip: "The Pico board's own LED (or its RGB LED, on boards that have one): the mode's colour (RGB LED), blinking while searching for controllers. On a Pico W / Pico 2 W in the RP2040 + ESP32 adapter there is none (shown as not supported with firmware built for it): that pin goes to the radio chip, which that adapter leaves off.",
         },
         {
             key: "statusLedPicoExt", offset: 19, since: 6, capability: Capabilities.STATUS_LED_PICO_EXT,
@@ -144,20 +144,20 @@ export class DongleSettings {
     static COMBO_MASK_OFFSET = Object.freeze(12);
     static DEBUG_MODE = Object.freeze(6);  // D-Input/Debug: can't be turned off
 
-    // Button combo of each device mode (firmware UserSettings.cpp ButtonCombo), Xbox names.
+    // Button combo of each device mode (firmware Firmware/common/UserSettings/ModeCombos.h), Xbox names.
     static MODE_COMBOS = Object.freeze({
-        1: "Start + D-pad Right",
-        2: "Start + RB + D-pad Right",
-        3: "Start + LB + D-pad Right",
         4: "Start + D-pad Up",
-        5: "Start + D-pad Left",
-        6: "Start + RB + D-pad Left",
-        7: "Start + A",
+        16: "Start + D-pad Right",
         8: "Start + D-pad Down",
-        9: "Start + LB + D-pad Down",
-        15: "Start + LB + D-pad Left",
-        16: "Start + LB + D-pad Up",
-        17: "Start + RB + D-pad Up",
+        6: "Start + D-pad Left",
+        1: "Start + RB + D-pad Up",
+        15: "Start + RB + D-pad Right",
+        9: "Start + RB + D-pad Down",
+        17: "Start + RB + D-pad Left",
+        5: "Start + LB + D-pad Up",
+        7: "Start + LB + D-pad Right",
+        2: "Start + LB + D-pad Down",
+        3: "Start + LB + D-pad Left",
     });
 
     constructor() {
