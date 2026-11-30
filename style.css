@@ -654,3 +654,27 @@ select:disabled {
 .axisLegend { display: block; margin: 4px 0 8px; font-size: 0.9em; }
 .axisLegend .axisRaw { color: rgb(245, 130, 0); }
 .axisLegend .axisShaped { color: rgb(20, 80, 230); }
+
+/* "Try to force debug mode" (connect panel) */
+.forceDebugHelp {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.9em;
+    opacity: 0.85;
+}
+
+.forceDebugStatus {
+    margin-top: 10px;
+}
+
+.forceDebugStatus.ok {
+    color: rgb(0, 170, 80);
+}
+
+.forceDebugStatus.error {
+    color: rgb(255, 0, 0);
+}
+
+.forceDebugStatus.hidden {
+    display: none;
+}
