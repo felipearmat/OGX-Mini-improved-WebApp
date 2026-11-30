@@ -40,7 +40,7 @@ class FakeHid extends EventTarget {
         this.comesBack = comesBack;
         this.sent = [];
     }
-    async requestDevice() { return this.device ? [this.device] : []; }
+    async requestDevice() { return this.device ? [...(this.others || []), this.device] : []; }
     async getDevices() { return this.comesBack ? [{ vendorId: this.device.vendorId, productId: this.device.productId }] : []; }
 }
 
@@ -70,6 +70,21 @@ test("the adapter leaves and does not come back in the same mode: changed", asyn
     assert.equal(hid.sent.length, 1);
     assert.equal(hid.sent[0].id, 2);
     assert.deepEqual([...hid.sent[0].data.slice(-8)], [...signature()]);
+});
+
+test("Mouse + Keyboard: the interface with the feature report is used, not the first one", async () => {
+    const hid = new FakeHid(null);
+    hid.others = [fakeDevice(hid, { vendorId: 0x1209, productId: 0x0001, collections: [{ inputReports: [report(0, 5)] }] })];
+    hid.device = fakeDevice(hid, { vendorId: 0x1209, productId: 0x0001, collections: [{ featureReports: [report(0, 8)] }] });
+    hid.device.sendFeatureReport = async function (id, data) {
+        hid.sent.push({ kind: "feature", id, data });
+        setTimeout(() => { const e = new Event("disconnect"); e.device = this; hid.dispatchEvent(e); }, 5);
+    };
+    const out = await tryForceDebug({ hid, ...quick });
+    assert.equal(out.result, "changed");
+    assert.equal(hid.sent.length, 1);
+    assert.equal(hid.sent[0].kind, "feature");
+    assert.deepEqual([...hid.sent[0].data], [...signature()]);
 });
 
 test("nothing happens, or it comes back in the same mode: no change", async () => {

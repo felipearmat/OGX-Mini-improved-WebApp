@@ -93,12 +93,19 @@ export async function tryForceDebug({ hid = globalThis.navigator && globalThis.n
     } catch (error) {
         return { result: "cancelled", detail: error && error.message };
     }
-    const device = devices && devices[0];
-    if (!device) return { result: "cancelled" };
-    if (device.vendorId === DEBUG_VENDOR) return { result: "already" };
+    // Chrome gives one HIDDevice per USB interface of the picked device (Mouse + Keyboard: the
+    // mouse and the media keys; Chrome hides the keyboard): use the one with a report that fits.
+    const picked = (devices || []).filter(Boolean);
+    if (!picked.length) return { result: "cancelled" };
+    if (picked.some((d) => d.vendorId === DEBUG_VENDOR)) return { result: "already" };
 
-    const report = pickReport(device.collections);
-    if (!report) return { result: "no-report" };
+    let device = null;
+    let report = null;
+    for (const candidate of picked) {
+        report = pickReport(candidate.collections);
+        if (report) { device = candidate; break; }
+    }
+    if (!device) return { result: "no-report" };
 
     try {
         if (!device.opened) await device.open();
