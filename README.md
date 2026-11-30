@@ -8,6 +8,17 @@ Fork of [MegaCadeDev/OGX-Mini-2026-WebApp](https://github.com/MegaCadeDev/OGX-Mi
 
 ## What this fork adds
 
+- **Try to force debug mode** (first page): with no controller at hand, asks the adapter to
+  restart in D-Input/Debug, the mode this page connects to. Pick the adapter in the list the
+  browser shows; the page writes the firmware's mode request into a HID report of the current
+  mode with WebHID (Chrome or Edge, on Windows, macOS, Linux and ChromeOS; firmware v1.6.1 or
+  later), then waits up to about 10 seconds for the adapter to restart in another mode, and says
+  "Didn't work" when it does not. It reaches STEAM, PS4, Switch Pro, PS3 and Mouse + Keyboard;
+  XInput and Original Xbox are not HID devices (hold Start + D-pad Left instead). On Linux the
+  browser needs access to the adapter's `/dev/hidraw*`: install
+  [`60-ogxm-adapter.rules`](https://github.com/felipearmat/OGX-Mini-improved/blob/master/Tools/hybrid/60-ogxm-adapter.rules)
+  once (the commands are in the file), then plug the adapter in again. The request lands at the
+  end of the report, so a real controller picked by mistake does not rumble.
 - **Adapter Options**: dongle-wide settings stored on the adapter. The firmware build sets
   the defaults; this panel changes them. Saving restarts the adapter.
   - Turn off controllers before mode change

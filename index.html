@@ -26,7 +26,13 @@
             <button class="connectButton" id="connectUsb">Connect via USB</button>
             <button class="connectButton" id="connectBt">Connect via Bluetooth</button><br><br>
             <label>Needs the <a href="https://github.com/felipearmat/OGX-Mini-improved">OGX-Mini-improved</a> firmware; with the original OGX-Mini firmware only profiles and mappings work.</label><br><br>
-            <label><b>Note:</b> The adapter must be in D-Input/Debug mode: hold Start + D-pad Left for 3 seconds.</label>
+            <label><b>Note:</b> The adapter must be in D-Input/Debug mode: hold Start + D-pad Left for 3 seconds.</label><br><br>
+            <button class="connectButton" id="forceDebug" type="button">Try to force debug mode</button><br>
+            <label class="forceDebugHelp">No controller at hand? This asks the adapter to restart in D-Input/Debug mode.
+                Pick it in the list the browser shows (Chrome or Edge, firmware v1.6.1 or later). It works when the adapter
+                shows up as a gamepad (STEAM, PS4, Switch Pro, PS3) or in Mouse + Keyboard mode; not in XInput or Original Xbox mode.
+                On Linux it needs the udev rule from the firmware's Tools/hybrid folder.</label>
+            <div id="forceDebugStatus" class="forceDebugStatus hidden" role="status"></div>
         </div>
 
         <div class="settingsPanel hidden" id="settingsPanel">
