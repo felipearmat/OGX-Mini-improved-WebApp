@@ -97,7 +97,7 @@ export class DongleSettings {
         },
         {
             key: "highTxPower", offset: 17, since: 5, capability: Capabilities.HIGH_TX_POWER, panel: "bluetooth",
-            label: "Extended range (uses more power)",
+            label: "Extended range (uses more power)", defaultValue: 1,
             tip: "Range: a stronger radio reaches controllers further away, for a little more power.",
             help: "+9 dBm instead of +3 dBm (RP2040 + ESP32 adapter).",
         },
